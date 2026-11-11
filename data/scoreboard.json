@@ -1,0 +1,383 @@
+{
+  "source": "UOL Esporte",
+  "sourceUrl": "https://www.uol.com.br/esporte/futebol/campeonatos/brasileirao/",
+  "updatedAt": "2026-11-11T13:16:05.209845+00:00",
+  "season": 2026,
+  "currentRound": 35,
+  "table": [
+    {
+      "id": 1,
+      "name": "Flamengo",
+      "acronym": "FLA",
+      "position": 1,
+      "points": 76,
+      "played": 34,
+      "wins": 23,
+      "draws": 7,
+      "losses": 4,
+      "goalDiff": 42
+    },
+    {
+      "id": 17,
+      "name": "Palmeiras",
+      "acronym": "PAL",
+      "position": 2,
+      "points": 73,
+      "played": 34,
+      "wins": 21,
+      "draws": 10,
+      "losses": 3,
+      "goalDiff": 39
+    },
+    {
+      "id": 9,
+      "name": "Cruzeiro",
+      "acronym": "CRU",
+      "position": 3,
+      "points": 60,
+      "played": 34,
+      "wins": 18,
+      "draws": 6,
+      "losses": 10,
+      "goalDiff": 7
+    },
+    {
+      "id": 11,
+      "name": "Fluminense",
+      "acronym": "FLU",
+      "position": 4,
+      "points": 57,
+      "played": 34,
+      "wins": 16,
+      "draws": 9,
+      "losses": 9,
+      "goalDiff": 13
+    },
+    {
+      "id": 3,
+      "name": "Athletico-PR",
+      "acronym": "CAP",
+      "position": 5,
+      "points": 54,
+      "played": 34,
+      "wins": 15,
+      "draws": 9,
+      "losses": 10,
+      "goalDiff": 8
+    },
+    {
+      "id": 30,
+      "name": "Bahia",
+      "acronym": "BAH",
+      "position": 6,
+      "points": 53,
+      "played": 34,
+      "wins": 14,
+      "draws": 11,
+      "losses": 9,
+      "goalDiff": 5
+    },
+    {
+      "id": 4,
+      "name": "Atlético-MG",
+      "acronym": "CAM",
+      "position": 7,
+      "points": 50,
+      "played": 34,
+      "wins": 14,
+      "draws": 8,
+      "losses": 12,
+      "goalDiff": 4
+    },
+    {
+      "id": 984,
+      "name": "Red Bull Bragantino",
+      "acronym": "RBB",
+      "position": 8,
+      "points": 47,
+      "played": 34,
+      "wins": 13,
+      "draws": 8,
+      "losses": 13,
+      "goalDiff": 5
+    },
+    {
+      "id": 22,
+      "name": "Santos",
+      "acronym": "SAN",
+      "position": 9,
+      "points": 47,
+      "played": 34,
+      "wins": 12,
+      "draws": 11,
+      "losses": 11,
+      "goalDiff": 1
+    },
+    {
+      "id": 24,
+      "name": "São Paulo",
+      "acronym": "SAO",
+      "position": 10,
+      "points": 44,
+      "played": 34,
+      "wins": 12,
+      "draws": 8,
+      "losses": 14,
+      "goalDiff": 0
+    },
+    {
+      "id": 5,
+      "name": "Botafogo",
+      "acronym": "BOT",
+      "position": 11,
+      "points": 42,
+      "played": 34,
+      "wins": 11,
+      "draws": 9,
+      "losses": 14,
+      "goalDiff": -7
+    },
+    {
+      "id": 7,
+      "name": "Coritiba",
+      "acronym": "CFC",
+      "position": 12,
+      "points": 42,
+      "played": 34,
+      "wins": 11,
+      "draws": 9,
+      "losses": 14,
+      "goalDiff": -11
+    },
+    {
+      "id": 25,
+      "name": "Vasco",
+      "acronym": "VAS",
+      "position": 13,
+      "points": 41,
+      "played": 33,
+      "wins": 11,
+      "draws": 8,
+      "losses": 14,
+      "goalDiff": -7
+    },
+    {
+      "id": 1249,
+      "name": "Mirassol",
+      "acronym": "MIR",
+      "position": 14,
+      "points": 40,
+      "played": 34,
+      "wins": 10,
+      "draws": 10,
+      "losses": 14,
+      "goalDiff": -9
+    },
+    {
+      "id": 21,
+      "name": "Vitória",
+      "acronym": "VIT",
+      "position": 15,
+      "points": 38,
+      "played": 34,
+      "wins": 10,
+      "draws": 8,
+      "losses": 16,
+      "goalDiff": -16
+    },
+    {
+      "id": 15,
+      "name": "Internacional",
+      "acronym": "INT",
+      "position": 16,
+      "points": 38,
+      "played": 34,
+      "wins": 9,
+      "draws": 11,
+      "losses": 14,
+      "goalDiff": -4
+    },
+    {
+      "id": 6,
+      "name": "Corinthians",
+      "acronym": "COR",
+      "position": 17,
+      "points": 37,
+      "played": 34,
+      "wins": 9,
+      "draws": 10,
+      "losses": 15,
+      "goalDiff": -6
+    },
+    {
+      "id": 13,
+      "name": "Grêmio",
+      "acronym": "GRE",
+      "position": 18,
+      "points": 37,
+      "played": 34,
+      "wins": 9,
+      "draws": 10,
+      "losses": 15,
+      "goalDiff": -9
+    },
+    {
+      "id": 72,
+      "name": "Remo",
+      "acronym": "REM",
+      "position": 19,
+      "points": 29,
+      "played": 34,
+      "wins": 6,
+      "draws": 11,
+      "losses": 17,
+      "goalDiff": -20
+    },
+    {
+      "id": 695,
+      "name": "Chapecoense",
+      "acronym": "CHA",
+      "position": 20,
+      "points": 21,
+      "played": 33,
+      "wins": 4,
+      "draws": 9,
+      "losses": 20,
+      "goalDiff": -35
+    }
+  ],
+  "corinthians": {
+    "id": 6,
+    "name": "Corinthians",
+    "acronym": "COR",
+    "position": 17,
+    "points": 37,
+    "played": 34,
+    "wins": 9,
+    "draws": 10,
+    "losses": 15,
+    "goalDiff": -6
+  },
+  "safety": {
+    "id": 15,
+    "name": "Internacional",
+    "acronym": "INT",
+    "position": 16,
+    "points": 38,
+    "played": 34,
+    "wins": 9,
+    "draws": 11,
+    "losses": 14,
+    "goalDiff": -4
+  },
+  "path": [
+    {
+      "id": 237731,
+      "round": 33,
+      "opponent": {
+        "id": 1249,
+        "name": "Mirassol",
+        "slug": "mirassol",
+        "acronym": "MIR",
+        "national": false
+      },
+      "isHome": true,
+      "venue": "casa",
+      "isoDate": "2026-10-30T20:00:00.000Z",
+      "status": "match-ended",
+      "statusLabel": "Encerrado",
+      "corinthiansScore": 2,
+      "opponentScore": 0
+    },
+    {
+      "id": 237680,
+      "round": 34,
+      "opponent": {
+        "id": 24,
+        "name": "São Paulo",
+        "slug": "sao-paulo",
+        "acronym": "SAO",
+        "national": false
+      },
+      "isHome": false,
+      "venue": "fora",
+      "isoDate": "2026-11-04T21:30:00.000Z",
+      "status": "match-ended",
+      "statusLabel": "Encerrado",
+      "corinthiansScore": 0,
+      "opponentScore": 0
+    },
+    {
+      "id": 237732,
+      "round": 35,
+      "opponent": {
+        "id": 5,
+        "name": "Botafogo",
+        "slug": "botafogo",
+        "acronym": "BOT",
+        "national": false
+      },
+      "isHome": true,
+      "venue": "casa",
+      "isoDate": "2026-11-18T21:30:00.000Z",
+      "status": "match-not-started",
+      "statusLabel": "qua, 18/11, 21h30",
+      "corinthiansScore": null,
+      "opponentScore": null
+    },
+    {
+      "id": 237757,
+      "round": 36,
+      "opponent": {
+        "id": 4,
+        "name": "Atlético-MG",
+        "slug": "atletico-mg",
+        "acronym": "CAM",
+        "national": false
+      },
+      "isHome": false,
+      "venue": "fora",
+      "isoDate": "2026-11-25T20:00:00.000Z",
+      "status": "match-not-started",
+      "statusLabel": "qua, 25/11, 20h00",
+      "corinthiansScore": null,
+      "opponentScore": null
+    },
+    {
+      "id": 237736,
+      "round": 37,
+      "opponent": {
+        "id": 13,
+        "name": "Grêmio",
+        "slug": "gremio",
+        "acronym": "GRE",
+        "national": false
+      },
+      "isHome": true,
+      "venue": "casa",
+      "isoDate": "2026-11-29T18:30:00.000Z",
+      "status": "match-not-started",
+      "statusLabel": "dom, 29/11, 18h30",
+      "corinthiansScore": null,
+      "opponentScore": null
+    },
+    {
+      "id": 237833,
+      "round": 38,
+      "opponent": {
+        "id": 72,
+        "name": "Remo",
+        "slug": "remo",
+        "acronym": "REM",
+        "national": false
+      },
+      "isHome": false,
+      "venue": "fora",
+      "isoDate": "2026-12-02T21:30:00.000Z",
+      "status": "match-not-started",
+      "statusLabel": "qua, 02/12, 21h30",
+      "corinthiansScore": null,
+      "opponentScore": null
+    }
+  ]
+}
