@@ -98,12 +98,35 @@ main section > p.lead {max-width:none}
 #inventario .openStudy{font:inherit;color:inherit;display:flex;text-align:left;align-items:center;justify-content:space-between;gap:12px;background:transparent;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:9px 4px;cursor:pointer;white-space:normal}
 #inventario .openStudy b{font-size:13px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
 #inventario .openStudy:is(:hover,:focus-visible){background:#3189ee17}
-#studyWindow{width:min(850px,95vw);padding:16px;border:none;border-radius:16px;color:#122d50;background:white;box-shadow:0 18px 64px #05173744}
+#studyWindow{width:min(1280px,97vw);padding:16px;border:none;border-radius:16px;color:#122d50;background:white;box-shadow:0 18px 64px #05173744}
 #studyWindow::backdrop{background:#071936aa}
 #studyWindow header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:static;background:white;color:#122d50;padding:0}
 #studyWindow h3{font-size:18px;color:inherit;margin:0;text-align:left}
 #studyWindow button{background:#164da9;color:white;border:0;padding:9px 14px;border-radius:7px;cursor:pointer}
-#localStudy{max-height:68vh;overflow:auto;overscroll-behavior:contain;margin-top:12px;color:#152f52}#localStudy :is(p,h4,small){color:#163a60}#localStudy table{width:100%;min-width:0;background:white;color:#142e50;font-size:14px;table-layout:fixed}#localStudy :is(th,td){padding:9px;overflow-wrap:anywhere;white-space:normal}#localStudy th{background:#17375d;color:white}#localStudy td{background:white;color:#183652;border-bottom:1px solid #d9e4f0}#localStudy tr:nth-child(even) td{background:#eff6ff}#localStudy tr>:first-child{width:24%}#localStudy tr>:last-child{width:18%;text-align:right}.bookTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.bookTools label{font-size:13px}.bookTools input{display:block;max-width:100%;width:225px}.bookTools small{flex:1 1 180px}
+#localStudy{max-height:79vh;max-height:79dvh;overflow:auto;overscroll-behavior:contain;margin-top:12px;color:#152f52;padding-right:6px;font-size:14px;font-variant-numeric:tabular-nums}
+#localStudy :is(p,h4,small,summary){color:#163a60;white-space:pre-line;overflow-wrap:anywhere}
+#localStudy h4{background:#e6f0ff;font-size:16px;padding:10px;margin:14px 0 0;text-align:center;border-radius:6px}
+#localStudy article{background:white;margin-bottom:22px}
+#localStudy article+article{border-top:3px solid #1855a5}
+#localStudy dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 12px;border:1px solid #d1deef;border-radius:6px;overflow:hidden;gap:1px;background:#d1deef}
+#localStudy dl div{background:#f8fbff;padding:7px 10px}
+#localStudy dt{font-size:11px;color:#446184;font-weight:600}
+#localStudy dd{margin:2px 0 0;color:#122d50;font-weight:650;overflow-wrap:anywhere;white-space:pre-line}
+#localStudy nav{display:flex;position:static;flex-wrap:wrap;gap:6px;background:transparent;padding:0}
+#localStudy nav button{font-size:12px;padding:7px 10px;white-space:normal}
+#localStudy details{background:white;border:1px solid #d1deef;padding:10px}
+#localStudy .sheetScroll{overflow:auto;max-height:55vh;margin:12px 0 6px}
+#localStudy table{min-width:880px;width:100%;table-layout:auto;background:white;font-size:13px;border-collapse:separate;border-spacing:0}
+#localStudy :is(th,td){text-align:right;padding:9px 7px;white-space:nowrap;border-bottom:1px solid #d9e4f0}
+#localStudy th{position:sticky;top:0;background:#17375d;color:white}
+#localStudy td{background:white;color:#183652}
+#localStudy tbody tr:nth-child(even) td{background:#f0f6ff}
+#localStudy tbody tr:hover td{background:#e2efff}
+#localStudy tr>:nth-child(2):not(tfoot td){text-align:left;white-space:pre-wrap;width:39%;overflow-wrap:anywhere}
+#localStudy tr>:is(:nth-child(3),:nth-child(4)){text-align:center}
+#localStudy tfoot td{font-weight:750;background:#dae9ff;color:#143e7b}
+@media(max-width:800px){#localStudy dl{grid-template-columns:repeat(2,minmax(0,1fr))}#studyWindow{padding:9px}#studyWindow h3{font-size:15px}}
+.bookTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.bookTools label{font-size:13px}.bookTools input{display:block;max-width:100%;width:225px}.bookTools small{flex:1 1 180px}
 @media(max-width:640px){#inventario .openStudy{flex-direction:column;align-items:flex-start;gap:3px}}
 @media print{#inventario .openStudy{display:inline!important;padding:0;border:0}#inventario .openStudy b,#studyWindow{display:none!important}}
 </style></head><body class="light">
@@ -178,7 +201,7 @@ main section > p.lead {max-width:none}
 <details class="noprint"><summary>Usar outro cadastro do Transbordo News</summary><p>Abra o Transbordo News neste navegador, aguarde a sincronização e clique em Atualizar lista. Você também pode selecionar o JSON exportado pela ferramenta. O arquivo fica neste navegador e vale só para esta página.</p><label>Cadastro em JSON <input type="file" id="pcpFile" accept=".json,application/json"></label></details>
 </div><details><summary>Outros estudos MTM • Calcular carga de mão de obra e exportar CSV</summary><div class="fields block"><span class=tag>Simulação local / Um período de cada vez</span><h3>Calcular a carga de mão de obra</h3><p>Selecione um estudo e informe o volume e o trabalho humano por unidade, somando os segundos de cada pessoa envolvida. Use a mesma unidade nos dois métodos. O tempo anterior é opcional. Os campos começam em branco.</p><select id=project aria-label="Estudo MTM"><optgroup label="Transbordo"><option value="0">01 · Flange de vedação frontal</option><option value="1">02 · Tubo de sucção</option><option value="2">03 · Poly-V</option><option value="3">04 · Filtro de óleo</option><option value="4">05 · Tubo de sucção de uso automotivo</option><option value="5">06 · Suporte inferior do motor</option><option value="6">07 · Suporte do mancal da árvore de manivelas</option><option value="7">08 · Flauta da rampa de combustível</option><option value="8">09 · Gancho de sustentação</option><option value="9">10 · Anel de encosto do mancal</option><option value="10">11 · Defletor de calor</option><option value="11">12 · Placa intermediária do cárter de óleo</option><option value="12">13 · Flauta do bico injetor</option><option value="13">14 · Bomba de combustível de alta pressão</option><option value="14">15 · Parafuso da tampa do cabeçote</option><option value="15">16 · Resfriador de óleo do motor de ignição por centelha</option><option value="16">17 · Separador de óleo e antichama do motor</option><option value="17">18 · Parafuso da polia VVT</option><option value="18">19 · Bomba de óleo</option><option value="19">20 · Parafuso da tampa do cabeçote</option><option value="20">21 · Flange de vedação</option><option value="21">22 · Tampa do mancal</option><option value="22">23 · Trava do bico injetor</option><option value="23">24 · Parafuso da polia do virabrequim</option><option value="24">25 · Retentor de válvula</option><option value="25">26 · Bocal da válvula borboleta</option><option value="26">27 · Bronzina do mancal do virabrequim (casquilho)</option><option value="27">28 · Poly-V</option><option value="28">29 · Poly-V</option><option value="29">30 · Parafuso da tampa da polia</option><option value="30">31 · Parte inferior do cárter de óleo automotivo</option></optgroup><optgroup label="Lavadora de embalagens"><option value="31">32 · Retirada e fixação de embalagens na lavadora e análise do ciclo de lavagem.</option><option value="32">33 · Lavagem completa de caixas, com retirada da gaiola, transporte e alinhamento no palete.</option><option value="33">34 · Lavagem de virabrequim, com preparação, abastecimento na origem e no rack de destino e separação do berço do rack.</option></optgroup><optgroup label="Recebimento"><option value="34">35 · Descarga de bitrem na área externa demarcada.</option><option value="35">36 · Descarga de carreta na área externa demarcada.</option><option value="36">37 · Cross docking com descarga na área externa e posicionamento na área interna.</option><option value="37">38 · Cross docking com descarga na área externa e portão totalmente aberto.</option><option value="38">39 · Conferência da carga.</option><option value="39">40 · Abertura da cortina lateral da carreta (sider).</option><option value="40">41 · Preparação para o descarregamento.</option><option value="41">42 · Guarda de materiais em estoque.</option></optgroup><optgroup label="Embalagens vazias"><option value="42">43 · Arqueamento de embalagens vazias.</option><option value="43">44 · Descarte de embalagens vazias de papelão.</option><option value="44">45 · Armazenamento de embalagens vazias.</option><option value="45">46 · Estudo dos tempos de percurso em cinco rotas.</option><option value="46">47 · Preparação de caixas para transbordo.</option><option value="47">48 · Preparação para o armazenamento de paletes.</option></optgroup><optgroup label="Geração de códigos"><option value="48">49 · Geração de códigos para a atividade de descer do caminhão.</option></optgroup><optgroup label="Viabilidade do posto"><option value="49">50 · Análise de viabilidade do posto de trabalho “Espeto”, comparando o modelo atual com o proposto.</option></optgroup><optgroup label="Recebimento • segunda pasta"><option value="50">51 · Expedição de embalagens vazias por palete.</option></optgroup></select><div class=inputs><label>Unidade do ciclo<input id=unit placeholder="Ex. caixa" maxlength=35></label><label>Volume no período<input id=vol type=number min=0 step=any></label><label>Atual (s por unidade)<input id=now type=number min=0 step=any></label><label>Anterior (s por unidade)<input id=old type=number min=0 step=any></label></div><p class=result id=preview aria-live=polite></p><div class=tools><button id=add class=primary>Incluir ou atualizar estudo</button><button id=demo>Exemplo das gaiolas</button><button id=csv disabled>Exportar CSV</button></div>
 <p id=example hidden>Exemplo hipotético de 100 fechamentos no período. Com 72 segundos antes e 14 depois, a diferença é de 5.800 segundos, ou 1,61 hora de trabalho. O exemplo fica fora da soma dos projetos.</p>
-<div class=scroll id=records></div><label>Horas líquidas disponíveis da equipe no período <input id=avail type=number min=0 step=any placeholder="Total em horas"></label><p class=result id=total aria-live=polite></p><small>Ocupação = horas necessárias ÷ horas disponíveis × 100. A diferença de horas compara somente os registros com tempo anterior. Capacidade liberada não representa automaticamente redução de custo. Os dados ficam nesta sessão. Exporte o CSV antes de fechar.</small></div></details></section><section id="inventario"><div class=tag>05 / Anexo</div><h2>Inventário dos 51 estudos MTM</h2><p class=lead>Clique em um estudo para ver os códigos MTM, as atividades e os tempos em TMU aqui na apresentação.</p><div class="bookTools noprint"><small id="bookNote" role="status"></small><button type="button" id="bookRefresh">Atualizar estudos</button><label>Importar cópia local <input type="file" id="bookFile" accept=".json"></label></div><details><summary>Transbordo · 31</summary><ol start="1"><li><button type="button" class="openStudy" data-study="1" aria-haspopup="dialog"><span>Flange de vedação frontal</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="2" aria-haspopup="dialog"><span>Tubo de sucção</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="3" aria-haspopup="dialog"><span>Poly-V</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="4" aria-haspopup="dialog"><span>Filtro de óleo</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="5" aria-haspopup="dialog"><span>Tubo de sucção de uso automotivo</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="6" aria-haspopup="dialog"><span>Suporte inferior do motor</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="7" aria-haspopup="dialog"><span>Suporte do mancal da árvore de manivelas</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="8" aria-haspopup="dialog"><span>Flauta da rampa de combustível</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="9" aria-haspopup="dialog"><span>Gancho de sustentação</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="10" aria-haspopup="dialog"><span>Anel de encosto do mancal</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="11" aria-haspopup="dialog"><span>Defletor de calor</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="12" aria-haspopup="dialog"><span>Placa intermediária do cárter de óleo</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="13" aria-haspopup="dialog"><span>Flauta do bico injetor</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="14" aria-haspopup="dialog"><span>Bomba de combustível de alta pressão</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="15" aria-haspopup="dialog"><span>Parafuso da tampa do cabeçote</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="16" aria-haspopup="dialog"><span>Resfriador de óleo do motor de ignição por centelha</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="17" aria-haspopup="dialog"><span>Separador de óleo e antichama do motor</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="18" aria-haspopup="dialog"><span>Parafuso da polia VVT</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="19" aria-haspopup="dialog"><span>Bomba de óleo</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="20" aria-haspopup="dialog"><span>Parafuso da tampa do cabeçote</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="21" aria-haspopup="dialog"><span>Flange de vedação</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="22" aria-haspopup="dialog"><span>Tampa do mancal</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="23" aria-haspopup="dialog"><span>Trava do bico injetor</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="24" aria-haspopup="dialog"><span>Parafuso da polia do virabrequim</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="25" aria-haspopup="dialog"><span>Retentor de válvula</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="26" aria-haspopup="dialog"><span>Bocal da válvula borboleta</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="27" aria-haspopup="dialog"><span>Bronzina do mancal do virabrequim (casquilho)</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="28" aria-haspopup="dialog"><span>Poly-V</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="29" aria-haspopup="dialog"><span>Poly-V</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="30" aria-haspopup="dialog"><span>Parafuso da tampa da polia</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="31" aria-haspopup="dialog"><span>Parte inferior do cárter de óleo automotivo</span><b>Clique para ver os códigos</b></button></li></ol></details><details><summary>Lavadora de embalagens · 3</summary><ol start="32"><li><button type="button" class="openStudy" data-study="32" aria-haspopup="dialog"><span>Retirada e fixação de embalagens na lavadora e análise do ciclo de lavagem.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="33" aria-haspopup="dialog"><span>Lavagem completa de caixas, com retirada da gaiola, transporte e alinhamento no palete.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="34" aria-haspopup="dialog"><span>Lavagem de virabrequim, com preparação, abastecimento na origem e no rack de destino e separação do berço do rack.</span><b>Clique para ver os códigos</b></button></li></ol></details><details><summary>Recebimento · 8</summary><ol start="35"><li><button type="button" class="openStudy" data-study="35" aria-haspopup="dialog"><span>Descarga de bitrem na área externa demarcada.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="36" aria-haspopup="dialog"><span>Descarga de carreta na área externa demarcada.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="37" aria-haspopup="dialog"><span>Cross docking com descarga na área externa e posicionamento na área interna.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="38" aria-haspopup="dialog"><span>Cross docking com descarga na área externa e portão totalmente aberto.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="39" aria-haspopup="dialog"><span>Conferência da carga.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="40" aria-haspopup="dialog"><span>Abertura da cortina lateral da carreta (sider).</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="41" aria-haspopup="dialog"><span>Preparação para o descarregamento.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="42" aria-haspopup="dialog"><span>Guarda de materiais em estoque.</span><b>Clique para ver os códigos</b></button></li></ol></details><details><summary>Embalagens vazias · 6</summary><ol start="43"><li><button type="button" class="openStudy" data-study="43" aria-haspopup="dialog"><span>Arqueamento de embalagens vazias.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="44" aria-haspopup="dialog"><span>Descarte de embalagens vazias de papelão.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="45" aria-haspopup="dialog"><span>Armazenamento de embalagens vazias.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="46" aria-haspopup="dialog"><span>Estudo dos tempos de percurso em cinco rotas.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="47" aria-haspopup="dialog"><span>Preparação de caixas para transbordo.</span><b>Clique para ver os códigos</b></button></li><li><button type="button" class="openStudy" data-study="48" aria-haspopup="dialog"><span>Preparação para o armazenamento de paletes.</span><b>Clique para ver os códigos</b></button></li></ol></details><details><summary>Geração de códigos · 1</summary><ol start="49"><li><button type="button" class="openStudy" data-study="49" aria-haspopup="dialog"><span>Geração de códigos para a atividade de descer do caminhão.</span><b>Clique para ver os códigos</b></button></li></ol></details><details><summary>Viabilidade do posto · 1</summary><ol start="50"><li><button type="button" class="openStudy" data-study="50" aria-haspopup="dialog"><span>Análise de viabilidade do posto de trabalho “Espeto”, comparando o modelo atual com o proposto.</span><b>Clique para ver os códigos</b></button></li></ol></details><details><summary>Recebimento • segunda pasta · 1</summary><ol start="51"><li><button type="button" class="openStudy" data-study="51" aria-haspopup="dialog"><span>Expedição de embalagens vazias por palete.</span><b>Clique para ver os códigos</b></button></li></ol></details></section><section id="plano"><div class=tag>06 / Plano proposto para 2027</div><h2>Próximos 180 dias</h2>
+<div class=scroll id=records></div><label>Horas líquidas disponíveis da equipe no período <input id=avail type=number min=0 step=any placeholder="Total em horas"></label><p class=result id=total aria-live=polite></p><small>Ocupação = horas necessárias ÷ horas disponíveis × 100. A diferença de horas compara somente os registros com tempo anterior. Capacidade liberada não representa automaticamente redução de custo. Os dados ficam nesta sessão. Exporte o CSV antes de fechar.</small></div></details></section><section id="inventario"><div class=tag>05 / Anexo</div><h2>Inventário dos 51 estudos MTM</h2><p class=lead>Clique em um estudo para ver os códigos MTM, as atividades e os tempos em TMU aqui na apresentação.</p><div class="bookTools noprint"><small id="bookNote" role="status"></small><button type="button" id="bookRefresh">Atualizar estudos</button><label>Importar cópia local <input type="file" id="bookFile" accept=".json"></label></div><details><summary>Transbordo · 31</summary><ol start="1"><li><button type="button" class="openStudy" data-study="1" aria-haspopup="dialog"><span>Flange de vedação frontal</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="2" aria-haspopup="dialog"><span>Tubo de sucção</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="3" aria-haspopup="dialog"><span>Poly-V</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="4" aria-haspopup="dialog"><span>Filtro de óleo</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="5" aria-haspopup="dialog"><span>Tubo de sucção de uso automotivo</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="6" aria-haspopup="dialog"><span>Suporte inferior do motor</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="7" aria-haspopup="dialog"><span>Suporte do mancal da árvore de manivelas</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="8" aria-haspopup="dialog"><span>Flauta da rampa de combustível</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="9" aria-haspopup="dialog"><span>Gancho de sustentação</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="10" aria-haspopup="dialog"><span>Anel de encosto do mancal</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="11" aria-haspopup="dialog"><span>Defletor de calor</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="12" aria-haspopup="dialog"><span>Placa intermediária do cárter de óleo</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="13" aria-haspopup="dialog"><span>Flauta do bico injetor</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="14" aria-haspopup="dialog"><span>Bomba de combustível de alta pressão</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="15" aria-haspopup="dialog"><span>Parafuso da tampa do cabeçote</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="16" aria-haspopup="dialog"><span>Resfriador de óleo do motor de ignição por centelha</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="17" aria-haspopup="dialog"><span>Separador de óleo e antichama do motor</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="18" aria-haspopup="dialog"><span>Parafuso da polia VVT</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="19" aria-haspopup="dialog"><span>Bomba de óleo</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="20" aria-haspopup="dialog"><span>Parafuso da tampa do cabeçote</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="21" aria-haspopup="dialog"><span>Flange de vedação</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="22" aria-haspopup="dialog"><span>Tampa do mancal</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="23" aria-haspopup="dialog"><span>Trava do bico injetor</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="24" aria-haspopup="dialog"><span>Parafuso da polia do virabrequim</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="25" aria-haspopup="dialog"><span>Retentor de válvula</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="26" aria-haspopup="dialog"><span>Bocal da válvula borboleta</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="27" aria-haspopup="dialog"><span>Bronzina do mancal do virabrequim (casquilho)</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="28" aria-haspopup="dialog"><span>Poly-V</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="29" aria-haspopup="dialog"><span>Poly-V</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="30" aria-haspopup="dialog"><span>Parafuso da tampa da polia</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="31" aria-haspopup="dialog"><span>Parte inferior do cárter de óleo automotivo</span><b>Ver folha MTM completa</b></button></li></ol></details><details><summary>Lavadora de embalagens · 3</summary><ol start="32"><li><button type="button" class="openStudy" data-study="32" aria-haspopup="dialog"><span>Retirada e fixação de embalagens na lavadora e análise do ciclo de lavagem.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="33" aria-haspopup="dialog"><span>Lavagem completa de caixas, com retirada da gaiola, transporte e alinhamento no palete.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="34" aria-haspopup="dialog"><span>Lavagem de virabrequim, com preparação, abastecimento na origem e no rack de destino e separação do berço do rack.</span><b>Ver folha MTM completa</b></button></li></ol></details><details><summary>Recebimento · 8</summary><ol start="35"><li><button type="button" class="openStudy" data-study="35" aria-haspopup="dialog"><span>Descarga de bitrem na área externa demarcada.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="36" aria-haspopup="dialog"><span>Descarga de carreta na área externa demarcada.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="37" aria-haspopup="dialog"><span>Cross docking com descarga na área externa e posicionamento na área interna.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="38" aria-haspopup="dialog"><span>Cross docking com descarga na área externa e portão totalmente aberto.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="39" aria-haspopup="dialog"><span>Conferência da carga.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="40" aria-haspopup="dialog"><span>Abertura da cortina lateral da carreta (sider).</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="41" aria-haspopup="dialog"><span>Preparação para o descarregamento.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="42" aria-haspopup="dialog"><span>Guarda de materiais em estoque.</span><b>Ver folha MTM completa</b></button></li></ol></details><details><summary>Embalagens vazias · 6</summary><ol start="43"><li><button type="button" class="openStudy" data-study="43" aria-haspopup="dialog"><span>Arqueamento de embalagens vazias.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="44" aria-haspopup="dialog"><span>Descarte de embalagens vazias de papelão.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="45" aria-haspopup="dialog"><span>Armazenamento de embalagens vazias.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="46" aria-haspopup="dialog"><span>Estudo dos tempos de percurso em cinco rotas.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="47" aria-haspopup="dialog"><span>Preparação de caixas para transbordo.</span><b>Ver folha MTM completa</b></button></li><li><button type="button" class="openStudy" data-study="48" aria-haspopup="dialog"><span>Preparação para o armazenamento de paletes.</span><b>Ver folha MTM completa</b></button></li></ol></details><details><summary>Geração de códigos · 1</summary><ol start="49"><li><button type="button" class="openStudy" data-study="49" aria-haspopup="dialog"><span>Geração de códigos para a atividade de descer do caminhão.</span><b>Ver folha MTM completa</b></button></li></ol></details><details><summary>Viabilidade do posto · 1</summary><ol start="50"><li><button type="button" class="openStudy" data-study="50" aria-haspopup="dialog"><span>Análise de viabilidade do posto de trabalho “Espeto”, comparando o modelo atual com o proposto.</span><b>Ver folha MTM completa</b></button></li></ol></details><details><summary>Recebimento • segunda pasta · 1</summary><ol start="51"><li><button type="button" class="openStudy" data-study="51" aria-haspopup="dialog"><span>Expedição de embalagens vazias por palete.</span><b>Ver folha MTM completa</b></button></li></ol></details></section><section id="plano"><div class=tag>06 / Plano proposto para 2027</div><h2>Próximos 180 dias</h2>
 <p class=lead>A meta da consultoria é <strong>concluir 90% dos estudos MTM previstos para os processos logísticos</strong> em 180 dias. À medida que os estudos avançarem, a equipe poderá testar melhorias no posto de trabalho e medir os ganhos na operação.</p>
 <div class=scroll><table><thead><tr><th>Frente de trabalho</th><th>Ação proposta</th><th>Como acompanhar</th></tr></thead><tbody>
 <tr><td>MTM dos processos logísticos</td><td>Definir com a Operação quais processos serão estudados, revisar os registros existentes e validar as folhas de processo.</td><td>Medir mensalmente a proporção de estudos concluídos e validados sobre o total previsto. <strong>Meta de 90% até o dia 180.</strong></td></tr>
@@ -492,7 +515,7 @@ refresh();
 })();</script><dialog id="studyWindow" aria-labelledby="studyLabel"><header><h3 id="studyLabel"></h3><button type="button">Fechar</button></header><div id="localStudy"></div></dialog>
 <script>
 (()=>{
-const dialog=document.getElementById('studyWindow'),panel=document.getElementById('localStudy'),buttons=[...document.querySelectorAll('#inventario .openStudy')],names=buttons.map(b=>b.querySelector('span').textContent),key='sese.2026.book.v2';
+const dialog=document.getElementById('studyWindow'),panel=document.getElementById('localStudy'),buttons=[...document.querySelectorAll('#inventario .openStudy')],names=buttons.map(b=>b.querySelector('span').textContent),key='sese.2026.book.v3';
 const note=document.getElementById('bookNote'),refresh=document.getElementById('bookRefresh');
 let data={},stamp='',active=-1,busy=false,error='';
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.data){data=saved.data;stamp=saved.stamp}}catch{}
@@ -508,8 +531,10 @@ function catalog(folders,sheets){
    const h=s.header||{};
    for(const c of [p.partCode,p.codigo,h.partCode,h.codigo])if(c&&normal(c)&&!/^ih pwc xx$/.test(normal(c)))codes.add(String(c).trim());
    aliases.push(h.projeto,h.processo,s.label);
-   const rows=(s.rows||[]).filter(r=>r&&String(r.code||'').trim()).map(r=>[String(r.code),String(r.desc||''),String(r.tmu??'')]);
-   if(rows.length)pages.push({title:s.label||h.processo||s.name||'Folha de processo',rows})
+   const rows=(s.rows||[]).filter(r=>r&&([r.desc,r.code,r.agrega,r.tmu].some(filled)||readNumber(r.ttmu)||readNumber(r.tsec)||readNumber(r.q,1)!==1||readNumber(r.f,1)!==1)).map(({desc,agrega,code,tmu,q,f,ttmu,tsec})=>({desc,agrega,code,tmu,q,f,ttmu,tsec}));
+   const header={};
+   for(const field of 'empresa projeto processo codigo planta eng operator data inicio fim takt demand demandUnit pcsCiclo pcsCicloUnit workHours manualTTP conjuntoObs maquina origem statusVinculo observacao allowPersonal allowFatigue allowContingency'.split(' '))if(filled(h[field]))header[field]=h[field];
+   pages.push({title:s.label||h.processo||s.name||'Folha de processo',rows,header,fadiga:s.fadiga,book:s.book})
   }
   if(!codes.size){const part=name.match(/\b(?:[0-9][0-9A-Z]{2}|N|WHT)[. -]*\d{3}[. -]*\d{3}(?:[. -]*[A-Z0-9]{1,3})?\b/i);if(part)codes.add(part[0])}
   const key=String(p.id||ids.join('|'));
@@ -521,7 +546,10 @@ function linkStudies(all,names,old){
  const out={},used=new Set();
  const groups=[[0,31,'transbordo'],[31,34,'lavadora'],[34,42,'recebimento'],[42,48,'embalagens vazias'],[48,49,'geracao'],[49,50,'viabilidade'],[50,51,'recebimento']];
  const save=(i,p)=>{if(!p||used.has(p.key))return;used.add(p.key);out[i]={name:p.name,key:p.key,codes:p.codes,pages:p.pages,study:names[i]}};
+ const known={"0":"p_1781104847775","1":"p_1782681614687_rjcbs","2":"p_1783520228734_g9rbm","3":"p_1783756287154_b61q3","4":"p_1783969257820_359oj","5":"p_1784230435182_urbpn","6":"p_1784633490682_1xls6","7":"p_1784657081339_ry04a","8":"p_1784743629511_ya9qb","9":"p_1787682597407_4yu8u","10":"p_1787783742382_d3ah0","11":"p_1787868689446_v6o7u","12":"p_1787950029182_txtp9","13":"p_1788116940111_8cem9","14":"p_1789148864765_aztcq","15":"p_1789214445398_qxbvo","16":"p_1789495091695_nud2y","17":"p_1789583694435_k4cur","18":"p_1789664872506_1lfuy","19":"p_1789733451045_aoi29","20":"p_1790108501262_u5d4m","21":"p_1790360551414_ihes4","22":"p_1791438157695_0vga2","23":"p_1792153770090_0qfnd","24":"p_1792542465357_4typa","25":"p_1792767087483_irlrp","26":"p_1793362460825_ynrww","31":"p_1781704778561_trgjr","32":"p_1781855658582_jczrm","33":"p_1782141372257_a28ik","34":"p_1782303418626_3cdcu","35":"p_1786999162667_23slg","36":"p_1785856537019_74qij","37":"p_1786714030139_q1nhs","38":"p_1782752176121_z2bgw","39":"p_1784906624324_01rot","40":"p_1785768860441_o7tm7","41":"p_1790005264457_2mqps","42":"p_1793976309513_69bon","43":"p_1793989590265_boidk","44":"p_1794095208919_j9aae","45":"p_1794242601864_4fnwr","48":"p_1785778184282_rd3qk","49":"p_1792386442635_dzruu","50":"p_1793124210765_iksce"};
+ for(const [i,id] of Object.entries(known)){const match=all.filter(p=>p.key===id);if(match.length===1)save(+i,match[0])}
  for(let i=0;i<names.length;i++){
+   if(out[i])continue;
    const prev=old[i];if(!prev||prev.study!==names[i])continue;
    const exact=all.filter(p=>p.key===prev.key&&normal(p.name)===normal(prev.name)&&(!prev.codes.length||p.codes.some(c=>prev.codes.some(v=>normal(v)===normal(c)))));
    if(exact.length===1)save(i,exact[0]);
@@ -563,6 +591,156 @@ function linkStudies(all,names,old){
  return out
 }
 function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function computeSheetMetrics(s){
+  if(!s) return null;
+  const h = s.header || {};
+  const rows = s.rows || [];
+  const totalTmu = rows.reduce((a,r)=>a+(parseFloat(r.ttmu)||0),0);
+  const totalSec = +(totalTmu * 0.036).toFixed(4);
+  const aP = parseFloat(h.allowPersonal)||0;
+  const aF = parseFloat(h.allowFatigue)||0;
+  const aC = parseFloat(h.allowContingency)||0;
+  const allowPct = aP + aF + aC;
+  // TTP Manual: quando > 0 → Allowance implícito = (100 − TTP) aplicado pela fórmula aditiva original
+  // Fórmula aditiva (padrão MTM): TP = TN × (1 + allowance/100)
+  // Quando TTP = 0 → usar Total Bruto diretamente (sem allowance)
+  const manualTTP = parseFloat(h.manualTTP)||0;
+  const impliedAllow = manualTTP > 0 ? (100 - manualTTP) : 0;
+  const stdSec = manualTTP > 0
+    ? +(totalSec * (1 + impliedAllow / 100)).toFixed(4)
+    : +(totalSec).toFixed(4);
+  const stdTmu = manualTTP > 0
+    ? +(totalTmu * (1 + impliedAllow / 100)).toFixed(2)
+    : +(totalTmu).toFixed(2);
+  const takt = parseFloat(h.takt)||0;
+  const saturation = takt > 0 ? +(stdSec / takt * 100).toFixed(1) : 0;
+  // VA / NVA / NNVA
+  let va=0, nva=0, nnva=0, unc=0;
+  rows.forEach(r=>{
+    const t = parseFloat(r.ttmu)||0;
+    if(!t) return;
+    if(r.agrega==='Sim') va += t;
+    else if(r.agrega==='Não') nva += t;
+    else if(r.agrega==='Necessário') nnva += t;
+    else unc += t;
+  });
+  return {
+    totalTmu, totalSec, allowPct, manualTTP, stdSec, stdTmu, takt, saturation,
+    va, nva, nnva, unc,
+    pcsCiclo: (function(){ var v = parseFloat(h.pcsCiclo); return (isFinite(v) && v > 0) ? v : 1; })(),
+    demand: parseFloat(h.demand)||0,
+    rowCount: rows.filter(r=>(parseFloat(r.ttmu)||0)>0).length
+  };
+}
+function mtmCalcFadiga(f){
+  if(!f) return null;
+  var readNumber = function(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; };
+  function minToPct(min, base){
+    var m = readNumber(min); if(m <= 0) return 0;
+    if(base === 'turno')  return (m * 3) / 1440 * 100;
+    if(base === 'semana') return m / (1440 * 7) * 100;
+    return m / 1440 * 100; // dia (padrão)
+  }
+  // ── TV — Tempo de Distribuição (ociosidade de rotina) ──
+  var p = {};
+  p['1']  = readNumber(f.tvPausa);
+  p['2']  = minToPct(f.tvLimpPesMin, f.tvLimpPesBase);
+  p['3']  = minToPct(f.tvLimpPosMin, f.tvLimpPosBase);
+  p['4']  = minToPct(f.tvLimpGerMin, f.tvLimpGerBase);
+  var trMin = readNumber(f.tvTrocaMin), trPcs = readNumber(f.tvTrocaPcs), trProdH = readNumber(f.tvTrocaProdH);
+  var trMinDia = (trMin > 0 && trPcs > 0 && trProdH > 0) ? trMin * ((trProdH * 24) / trPcs) : 0;
+  p['5']  = (trMinDia / 1440) * 100;
+  p['6']  = minToPct(f.tvCadernoMin, f.tvCadernoBase);
+  p['7']  = minToPct(f.tvTempMin, f.tvTempBase);
+  p['8a'] = minToPct(f.tvManParMin, f.tvManParBase);
+  p['8b'] = minToPct(f.tvManFuncMin, f.tvManFuncBase);
+  p['9']  = minToPct(f.tvInterrMin, f.tvInterrBase);
+  var minDia = (readNumber(f.tvRevFreq) * readNumber(f.tvRevTmu)) * 24 * 0.036 / 60;
+  p['10'] = (minDia / 1440) * 100;
+  p['11a']= minToPct(f.tvGinPrepMin, f.tvGinPrepBase);
+  p['11b']= minToPct(f.tvGinCompMin, f.tvGinCompBase);
+  p['12a']= minToPct(f.tvReuProdMin, f.tvReuProdBase);
+  p['12b']= minToPct(f.tvReuQSMin, f.tvReuQSBase);
+  var tvTotal = 0;
+  Object.keys(p).forEach(function(k){ tvTotal += (p[k] || 0); });
+  // ── TER — Tempo de Recuperação da Fadiga ──
+  var fa = readNumber(f.terFisico) + readNumber(f.terMental);
+  var fb = readNumber(f.terRecup);
+  var mM = readNumber(f.terMonot);
+  var ca = readNumber(f.terTermica) + readNumber(f.terAtmosf) + readNumber(f.terRuido) +
+           readNumber(f.terUmid) + readNumber(f.terVibr);
+  var terCoef = (fa * fb) + mM + ca;
+  var terPct  = terCoef * 100;
+  // ── Allowance Total conforme a premissa escolhida ──
+  var fixPct     = f.modoAllow === 'none' ? 0 : (f.modoAllow === 'global' ? 15 : (f.modoAllow === 'sese' ? 10 : null));
+  var modoSESE   = (f.modoAllow === 'sese');
+  var modoGlobal = (f.modoAllow === 'global');
+  var allowCalc  = tvTotal + terPct;
+  var allowTotal = (fixPct != null) ? fixPct : allowCalc;
+  var premLabel  = (f.modoAllow === 'none') ? 'Sem fadiga' : (modoGlobal ? 'Global 15%' : (modoSESE ? 'SESÉ 10%' : 'TV + TER'));
+  return {
+    pcts: p, tvTotal: tvTotal,
+    fa: fa, fb: fb, mM: mM, ca: ca,
+    terCoef: terCoef, terPct: terPct,
+    modoSESE: modoSESE, modoGlobal: modoGlobal, premLabel: premLabel, allowCalc: allowCalc,
+    allowTotal: allowTotal, tempoTrabalho: 100 - allowTotal
+  };
+}
+const units=Object.fromEntries([['unidade','Unidade'],['conj','Conjunto'],['carreta','Carreta'],['bitrem','Bitrem'],['truck','Truck'],['cx','Caixas'],['un','Unidades'],['kg','Quilogramas'],['L','Litros'],['m','Metros lineares'],['m²','Metros quadrados'],['m³','Metros cúbicos'],['pal','Paletes'],['bob','Bobinas'],['pct','Pacotes'],['fd','Fardos'],['tl','Toneladas'],['rack','Rack'],['brc','Berço']]),periods=Object.fromEntries([['turno','por turno (shift)'],['hora','por hora'],['dia','por dia (8 h úteis)'],['hoje','hoje (dia corrente)'],['semana','por semana (5 dias)'],['mes','por mês (22 dias)'],['minuto','por minuto'],['segundo','por segundo'],['ciclo','por ciclo'],['carga','por carga / descarga']]);
+const filled=x=>x!=null&&String(x).trim()!=='';
+const readNumber=(x,d=0)=>filled(x)&&Number.isFinite(Number(String(x).replace(',','.')))?Number(String(x).replace(',','.')):d;
+const fmt=x=>filled(x)?Number(x).toLocaleString('pt-BR',{maximumFractionDigits:6}):'—';
+function prepare(r){
+ const tmu=readNumber(r.tmu),q=readNumber(r.q,1),f=readNumber(r.f,1);
+ const ttmu=filled(r.tmu)?+(tmu*q*f).toFixed(4):filled(r.ttmu)?readNumber(r.ttmu):+(readNumber(r.tsec)/.036).toFixed(4);
+ const tsec=+(ttmu*.036).toFixed(4);
+ return {...r,q,f,ttmu,tsec}
+}
+function fields(box,pairs){
+ const dl=add(box,'dl','');
+ for(const [title,value] of pairs){const group=add(dl,'div','');add(group,'dt',title);add(group,'dd',filled(value)?value:'—')}
+}
+function sheetView(page){
+ const h=page.header||{},rows=page.rows.map(prepare),m=computeSheetMetrics({header:h,rows});
+ const unit=units[h.pcsCicloUnit]||h.pcsCicloUnit||'Unidade';
+ const box=add(panel,'article','');
+ add(box,'h4','Folha de processo MTM · '+page.title);
+ fields(box,[['Empresa / cliente',h.empresa],['Projeto',h.projeto],['Processo',h.processo],['Código',h.codigo],['Planta',h.planta],['Engenheiro',h.eng],['Operador / posto',h.operator],['Data',String(h.data||'').replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$3/$2/$1')],['Início',h.inicio],['Fim',h.fim],['Takt (s)',h.takt],['Demanda',filled(h.demand)?h.demand+' '+(periods[h.demandUnit||'turno']||h.demandUnit):''],[unit+' por ciclo',fmt(m.pcsCiclo)],['Jornada (h)',h.workHours],['TTP manual (%)',m.manualTTP?fmt(m.manualTTP):'Não definido'],['Observação do conjunto',h.conjuntoObs],...[['Máquina',h.maquina],['Origem',h.origem],['Vínculo',h.statusVinculo],['Observação',h.observacao]].filter(a=>filled(a[1]))]);
+ const wrap=add(box,'div','');wrap.className='sheetScroll';wrap.tabIndex=0;
+ const table=add(wrap,'table',''),head=add(add(table,'thead',''),'tr','');
+ for(const title of ['Nº','Descrição da atividade','Agrega','Código MTM','TMU','Q','F','Total TMU','Tempo (s)'])add(head,'th',title);
+ const body=add(table,'tbody','');
+ rows.forEach((r,i)=>{
+ const line=add(body,'tr','');
+ for(const v of [i+1,r.desc,r.agrega,r.code,filled(r.tmu)?fmt(readNumber(r.tmu)):'',fmt(r.q),fmt(r.f),fmt(r.ttmu),fmt(r.tsec)])add(line,'td',filled(v)?v:'—');
+ });
+ const foot=add(table,'tfoot','');
+ for(const [label,t,s] of [['Total bruto',m.totalTmu,m.totalSec],['Tempo padrão',m.stdTmu,m.stdSec]]){
+ const line=add(foot,'tr','');add(line,'td',label).colSpan=7;add(line,'td',fmt(t));add(line,'td',fmt(s))}
+ if(!rows.length)add(box,'p','Folha sem atividades preenchidas.');
+ add(box,'small','Q = quantidade · F = frequência · Quando Q ou F estão em branco, o cálculo usa 1. Cada TMU equivale a 0,036 s.');
+ add(box,'h4','Resultados da folha');
+ fields(box,[['Tempo normal (s)',fmt(m.totalSec)],['Tempo padrão (s)',fmt(m.stdSec)],['Capacidade por hora',m.stdSec?fmt(Math.floor(3600/m.stdSec*m.pcsCiclo))+' · '+unit:''],['Saturação',m.takt>0?fmt(m.saturation)+'%':''],['Agrega (s)',fmt(m.va*.036)],['Não agrega (s)',fmt(m.nva*.036)],['Necessário (s)',fmt(m.nnva*.036)],['Sem classificação (s)',fmt(m.unc*.036)],['Pessoal (%)',h.allowPersonal],['Fadiga (%)',h.allowFatigue],['Contingência (%)',h.allowContingency],['Tolerância aplicada (%)',fmt(m.manualTTP>0?100-m.manualTTP:0)]]);
+ add(box,'small',m.manualTTP>0?'Tempo padrão = tempo normal × (1 + (100 − TTP) / 100).':'Sem TTP manual, a folha usa o tempo bruto como tempo padrão.');
+ const f=page.fadiga;
+ if(f&&Object.keys(f).length){
+ const z=mtmCalcFadiga(f),ts=m.totalTmu*.036*(1+z.allowTotal/100);
+ add(box,'h4','Fadiga e ociosidade');
+ fields(box,[['Critério',z.premLabel],['Tipo',f.tipo],['Seção',f.secao],['Operação',f.operacao],['Descrição',f.descLinha],['Distribuição (%)',fmt(z.tvTotal)],['Recuperação (%)',fmt(z.terPct)],['Tolerância total (%)',fmt(z.allowTotal)],['Tempo padrão da análise (s)',fmt(ts)],['Ociosidade (%)',m.takt?fmt(100*(1-ts/m.takt)):''],['Data',f.data],['Elaborado por',f.elaborado],['Verificado por',f.verificado]]);
+ const d=add(box,'details','');add(d,'summary','Parâmetros da análise de fadiga');
+ const extra=[['Pausa (%)',f.tvPausa],['Troca (min)',f.tvTrocaMin],['Peças por troca',f.tvTrocaPcs],['Produção por hora',f.tvTrocaProdH],['Revezamento por hora',f.tvRevFreq],['Passos',f.tvRevPassos],['Revezamento (TMU)',f.tvRevTmu]];
+ for(const [k,v] of Object.entries({LimpPes:'Limpeza pessoal',LimpPos:'Limpeza do posto',LimpGer:'Limpeza geral',Caderno:'Caderno',Temp:'Temperatura',ManPar:'Manutenção parada',ManFunc:'Manutenção em funcionamento',Interr:'Interrupções',GinPrep:'Ginástica preparatória',GinComp:'Ginástica compensatória',ReuProd:'Reunião de produção',ReuQS:'Reunião de qualidade e segurança'}))extra.push([v,filled(f['tv'+k+'Min'])?f['tv'+k+'Min']+' min / '+(f['tv'+k+'Base']||'dia'):'']);
+ for(const [k,v] of Object.entries({Fisico:'Esforço físico',Mental:'Esforço mental',Recup:'Recuperação',Monot:'Monotonia',Termica:'Temperatura',Atmosf:'Atmosfera',Ruido:'Ruído',Umid:'Umidade',Vibr:'Vibração'}))extra.push([v,f['ter'+k]]);
+ fields(d,extra)
+ }
+ if(typeof page.book==='string'&&page.book.trim()){
+ const d=add(box,'details','');add(d,'summary','Livro de informações');
+ const tpl=document.createElement('template');tpl.innerHTML=page.book.replace(/<\/(p|div|li|tr|h[1-6])>|<br\s*\/?>/gi,'\n');
+ tpl.content.querySelectorAll('style,script').forEach(e=>e.remove());
+ add(d,'p',tpl.content.textContent.trim())
+ }
+}
+
 function show(){
  const count=Object.keys(data).length;
  note.textContent=busy?'Sincronizando estudos…':(count?count+' de 51 estudos vinculados • '+stamp+' ':'')+error;
@@ -577,14 +755,11 @@ function show(){
  document.getElementById('studyLabel').textContent=(active+1)+' · '+names[active];
  if(!p){add(panel,'p',busy?'Carregando o estudo…':error||'Não foi possível identificar este estudo com segurança no Book.');if(!busy)add(panel,'button','Sincronizar novamente').onclick=sync;return}
  add(panel,'p',[p.name,...p.codes].filter(Boolean).join(' · '));
- if(!p.pages.length)add(panel,'p','Esta folha ainda não contém códigos MTM.');
- for(const page of p.pages){
-  add(panel,'h4',page.title);
-  const t=add(panel,'table',''),head=add(t,'thead',''),tr=add(head,'tr','');
-  for(const title of ['Código MTM','Atividade','TMU'])add(tr,'th',title);
-  const body=add(t,'tbody','');
-  for(const row of page.rows){const line=add(body,'tr','');for(const value of row)add(line,'td',value||'—')}
+ if(p.pages.length>1){
+ const nav=add(panel,'nav','');nav.setAttribute('aria-label','Folhas do projeto');
+ p.pages.forEach((page,i)=>{const b=add(nav,'button',(i+1)+' · '+page.title);b.onclick=()=>{const target=panel.querySelectorAll('article')[i];panel.scrollTop+=target.getBoundingClientRect().top-panel.getBoundingClientRect().top-5}})
  }
+ p.pages.forEach(sheetView);
  add(panel,'small','Consulta local • '+stamp);
 }
 function save(folders,sheets){
@@ -617,7 +792,7 @@ async function sync(){
  const sheets=[];
  for(let i=0;i<ids.length;i+=20){
   const snap=await fs.getDocsFromServer(fs.query(fs.collection(db,'sheets'),fs.where(fs.documentId(),'in',ids.slice(i,i+20))));
-  for(const d of snap.docs){const {header,rows,label,name}=d.data();sheets.push({header,rows,label,name,id:d.id})}
+  for(const d of snap.docs){const {header,rows,label,name,fadiga,book}=d.data();sheets.push({header,rows,label,name,fadiga,book,id:d.id})}
  }
  if(sheets.length<ids.length&&Object.keys(data).length)throw Error();
  save(folders,sheets)
