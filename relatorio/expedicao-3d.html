@@ -7005,6 +7005,29 @@ three/build/three.module.js:
 */
 
 </script>
-</body>
+<script>
+(()=>{
+let busy=false;
+window.addEventListener('message',async e=>{
+ if(e.source!==parent||e.data!=='recordExp'||busy)return;
+ busy=true;let stream,rec;
+ try{
+ const mime=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime)throw Error();
+ const cv=document.getElementById('view'),chunks=[];
+ stream=cv.captureStream(25);
+ rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3000000});
+ await new Promise((resolve,reject)=>{
+ rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
+ rec.onstop=resolve;rec.onerror=reject;
+ rec.start();setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},8000)
+ });
+ if(!chunks.length)throw Error();
+ parent.postMessage({expVideo:new Blob(chunks,{type:mime.split(';')[0]})},'*')
+ }catch{parent.postMessage('clipFailed','*')}
+ finally{stream?.getTracks().forEach(t=>t.stop());busy=false}
+})
+})();
+</script></body>
 </html>
 
