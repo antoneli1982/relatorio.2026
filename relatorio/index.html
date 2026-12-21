@@ -153,7 +153,7 @@ main section > p.lead {max-width:none}
 <div class="fields block" id="pcp-transbordo">
 <span class=tag>Planejamento da produção • Um posto</span><h3>Simulador PCP de Transbordo</h3>
 <div class="pcpSource"><span id="pcpInfo" role="status">Carregando cadastro local…</span><div class="row noprint"><button type="button" id="pcpReload">Atualizar lista</button><a href="https://antoneli1982.github.io/transbordo_news/" target="_blank" rel="noopener noreferrer">Abrir Transbordo News ↗</a></div></div>
-<div class="pcpLayout"><div><div class="pcpPick"><label class="noprint">Buscar peça<input type="search" id="pcpSearch" placeholder="Descrição ou código" autocomplete="off"></label><label>Descrição e código<select id="pcpPart"></select></label></div>
+<div class="pcpLayout"><div><div class="pcpPick"><label>Descrição e código<select id="pcpPart"></select></label></div>
 <div class="pcpGrid"><label>Tempo por caixa<output id="pcpTime">Selecione uma peça</output></label><label>Quantidade de caixas<input id="pcpBoxes" type="text" inputmode="decimal" placeholder="Ex. 12,5" autocomplete="off"></label><label>Operadores no posto<input type="number" id="pcpWorkers" min="1" max="99" step="1" value="1"></label></div>
 <div class="pcpResult" aria-live="polite"><div><b id="pcpTitle">Tempo total estimado</b><output id="pcpTotal">00:00:00,00</output></div><div id="pcpMath"></div><button class="noprint" type="button" id="pcpReset">Limpar</button></div>
 </div><div id="pcpView">
@@ -396,7 +396,7 @@ canvas.addEventListener('pcpScene',update);
 })();</script><script>;(function(){
 const el=id=>document.getElementById('pcp'+id), key='sese_transbordo_v4';
 const demo=[['Conjunto de Airbag de Volante','9931-AB-01','03:20'],['Farol de Neblina LED','5540-FN-12','01:25'],['Maçaneta Externa • Porta D.E.','2207-MC-03','01:50'],['Módulo de Faróis Dianteiros LED','4815-DM-07','02:45']].map(([partName,partCode,time])=>({partName,partCode,time}));
-const part=el('Part'),search=el('Search'),boxes=el('Boxes'),workers=el('Workers'),info=el('Info');
+const part=el('Part'),boxes=el('Boxes'),workers=el('Workers'),info=el('Info');
 let items=[],version=0;
 function seconds(raw){
  const s=String(raw??'').trim().replace(',','.');
@@ -423,11 +423,9 @@ function calc(){
  const fmt=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:6});
  el('Math').textContent=!it?'Selecione uma peça para consultar o tempo por caixa.':!t?'Confira o tempo no cadastro do Transbordo News.':!r?'Informe uma quantidade positiva de caixas e um número inteiro de operadores entre 1 e 99.':clock(t)+' × '+fmt(r.count)+' ÷ '+fmt(r.factor)+' = '+fmt(Math.round(r.time/60*100)/100)+' min (aprox.)';
 }
-const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function list(){
- const words=search.value.split(/\s+/).map(clean).filter(Boolean);
  part.replaceChildren(new Option('Selecione uma peça',''));
- items.forEach((it,i)=>{if(words.every(w=>it.key.includes(w)))part.add(new Option(it.label,String(i)))});
+ items.forEach((it,i)=>{part.add(new Option(it.label,String(i)))});
  if(part.length===1)part.options[0].text='Nenhuma peça encontrada';
  if(part.length===2)part.selectedIndex=1;
  calc();
@@ -437,13 +435,13 @@ function catalog(raw){
  if(!Array.isArray(src?.items))return [];
  return src.items.filter(x=>x&&x.obsolete!==true&&String(x.partName||'').trim()&&String(x.partCode||'').trim()).map(x=>{
  const label=String(x.partName).trim()+' · '+String(x.partCode).trim();
- return {label,key:clean(label),t:seconds(x.time)};
+ return {label,t:seconds(x.time)};
  }).sort((a,b)=>a.label.localeCompare(b.label,'pt-BR',{numeric:true}));
 }
 function show(rows,source,isDemo=false){
  items=rows;info.dataset.demo=String(isDemo);info.textContent=source+' • '+rows.length+' '+(rows.length===1?'peça':'peças');
  el('Title').textContent=isDemo?'Tempo total estimado (demonstração)':'Tempo total estimado';
- search.value='';list();
+ list();
 }
 function localDB(){
  return new Promise(resolve=>{
@@ -475,8 +473,8 @@ el('File').onchange=async e=>{
  catch{if(id===version)info.textContent='Arquivo inválido. Lista anterior mantida. '+info.textContent}
  finally{e.target.value=''}
 };
-el('Reset').onclick=()=>{search.value='';boxes.value='';workers.value='1';list();search.focus()};
+el('Reset').onclick=()=>{boxes.value='';workers.value='1';list();part.focus()};
 el('Reload').onclick=refresh;
-search.oninput=list;part.onchange=boxes.oninput=workers.oninput=calc;
+part.onchange=boxes.oninput=workers.oninput=calc;
 refresh();
 })();</script></body></html>
