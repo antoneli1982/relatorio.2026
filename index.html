@@ -157,8 +157,8 @@ main section > p.lead {max-width:none}
 <div class="pcpGrid"><label>Tempo por caixa<output id="pcpTime">Selecione uma peça</output></label><label>Quantidade de caixas<input id="pcpBoxes" type="text" inputmode="decimal" placeholder="Ex. 12,5" autocomplete="off"></label><label>Operadores no posto<input type="number" id="pcpWorkers" min="1" max="99" step="1" value="1"></label></div>
 <div class="pcpResult" aria-live="polite"><div><b id="pcpTitle">Tempo total estimado</b><output id="pcpTotal">00:00:00,00</output></div><div id="pcpMath"></div><button class="noprint" type="button" id="pcpReset">Limpar</button></div>
 </div><div id="pcpView">
-<div class="pcpHud"><b>POSTO 3D</b><span id="pcpCrew"></span><button type="button" id="pcpHome" aria-label="Restaurar ângulo inicial">Vista inicial</button></div>
-<div id="pcpStage"><canvas id="pcpCanvas" tabindex="0" aria-label="Pallets e esteira em 3D. Arraste ou use as setas para girar."></canvas></div>
+<div class="pcpHud"><b>TRANSBORDO MANUAL 3D</b><span id="pcpCrew"></span><button type="button" id="pcpHome" aria-label="Restaurar ângulo inicial">Vista inicial</button></div>
+<div id="pcpStage"><canvas id="pcpCanvas" tabindex="0" aria-label="Transbordo manual em 3D. Origem à esquerda, pallet central e caixas vazias à direita. Arraste ou use as setas para girar."></canvas></div>
 <div id="pcpPlayback"><div class="pcpHud"><span id="pcpOrigin"></span><span id="pcpDest"></span></div>
 <input type="range" id="pcpSlide" min="0" max="1000" value="0" aria-label="Progresso do transbordo">
 <div class="pcpHud"><button type="button" id="pcpPlay">Simular</button><span id="pcpElapsed"></span></div>
@@ -222,7 +222,7 @@ const boxBtn=document.getElementById('showBox'),mountBox=document.getElementById
 boxBtn.onclick=()=>{const open=mountBox.hidden;mountBox.hidden=!open;stillBox.hidden=open;boxBtn.setAttribute('aria-expanded',String(open));boxBtn.textContent=open?'Voltar à imagem':'Simular aqui no relatório';mountBox.replaceChildren();if(open){const iframe=document.createElement('iframe');iframe.title='Caixa industrial e porta-paletes 3D';iframe.src=stillBox.href;iframe.allowFullscreen=true;iframe.referrerPolicy='no-referrer';mountBox.append(iframe);boxBtn.scrollIntoView({block:'start'});}};
 </script><script>;(function(){
 const $=s=>document.getElementById('pcp'+s),canvas=$('Canvas'),slide=$('Slide'),play=$('Play');
-let gl,program,buf,loc,angle=.39,tilt=.48,progress=0,qty=0,crew=1,duration=0,frame=0,run=false,start=0,active=true;
+let gl,program,buf,loc,angle=.18,tilt=.61,progress=0,qty=0,crew=1,duration=0,frame=0,run=false,start=0,active=true;
 const fmt=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:4});
 const clock=s=>{const n=Math.round(s*100),p=x=>String(Math.floor(x)).padStart(2,'0');return p(n/360000)+':'+p(n/6000%60)+':'+p(n/100%60)+','+p(n%100)};
 function init(){
@@ -249,62 +249,97 @@ function round(x,y,z,w,h,d,c){
  vertex(A,y,B,c,l);vertex(C,y,D,c,l);vertex(A,y+h,B,c,l);vertex(C,y,D,c,l);vertex(A,y+h,B,c,l);vertex(C,y+h,D,c,l);
  vertex(x,y+h,z,c,1.1);vertex(A,y+h,B,c,1.1);vertex(C,y+h,D,c,1.1)
  }}
-function pallet(x){
- box(x,.014,0,2.06,.025,1.69,0x0b2844);
- for(const z of [-.68,0,.68]){
- box(x,.055,z,1.93,.055,.17,0xc89356);
- for(const dx of [-.84,0,.84])box(x+dx,.135,z,.22,.12,.16,0xb7844c)}
- for(let i=-4;i<=4;i++)box(x+i*.216,.224,0,.193,.07,1.58,0xeaba74)
-}
-function bin(x,y,z,dest,partial){
- const c=partial?0xf6af38:dest?0x05c3cd:0x237cf4,edge=partial?0xffda78:dest?0x66f1df:0x68baff;
- box(x,y+.164,z,.566,.306,.686,c);
- box(x,y+.316,z,.6,.046,.72,edge);
- box(x,y+.341,z,.539,.009,.648,dest?0x087483:0x0c469d);
- for(let k of [-1,1]){
- box(x+k*.232,y+.16,z,.026,.25,.704,edge);
- box(x,y+.18,z+k*.347,.23,.106,.015,0xe6f5ff);
- box(x+k*.285,y+.23,z,.017,.06,.234,0x10325b)}
-}
-function worker(x,z){
- const side=z>0?-1:1;
- round(x,.012,z,.32,.01,.22,0x0e2d50);
+function stand(x){
+ box(x,.01,0,1.94,.012,1.94,0x0b294b);
  for(let s of [-1,1]){
- box(x+s*.106,.065,z+.042*side,.156,.109,.26,0x092443);
- box(x+s*.105,.342,z,.155,.512,.182,0x244e84);
- box(x+s*.23,.81,z,.105,.335,.148,0x197bea);
- box(x+s*.23,.678,z+.09*side,.105,.116,.25,0xbedef6)}
- round(x,.585,z,.205,.438,.145,0xffb527);
- round(x,.692,z,.211,.06,.152,0xf0fcfe);
- round(x,.895,z,.211,.046,.152,0xf0fcfe);
- round(x,1.02,z,.128,.215,.128,0xc98457);
- round(x,1.192,z+.028*side,.18,.043,.183,0xffcb39);
- round(x,1.234,z,.151,.076,.151,0xffb31c);
- round(x,1.31,z,.119,.032,.119,0xffd450)
+ for(let t of [-1,1])box(x+s*.82,.215,t*.83,.096,.43,.096,0xb7ccdf);
+ box(x+s*.82,.11,0,.085,.08,1.65,0x97b3cb);
+ box(x,.41,s*.84,1.76,.115,.09,0xcad9e5)}
+ box(x,.485,0,1.8,.085,1.86,x<0?0xd3a16b:0x102743);
+ for(let i=-3;i<=3;i++)box(x+.25*i,.55,0,.22,.05,1.85,x<0?0xf2c689:0x25446b);
+ box(x,.39,.895,.7,.17,.02,0xf5fbff);
+ for(let k=-6;k<=6;k++)box(x+k*.04,.39,.91,k%3?.012:.028,.1,.012,0x123052)
 }
+function lid(x,y,z){
+ box(x,y+.019,z,.556,.038,.427,0x247cd5);
+ box(x,y+.041,z,.495,.01,.365,0x62b5ff)
+}
+function pack(x,y,z){
+ for(let s of [-1,1]){
+ box(x+s*.103,y+.055,z,.186,.11,.258,0xc1dcf0);
+ round(x+s*.103,y+.11,z,.081,.028,.107,0xf0fafc);
+ box(x+s*.103,y+.143,z,.04,.018,.19,0x89b2cf)}
+}
+function crate(x,y,z,full,closed){
+ box(x,y+.028,z,.528,.056,.399,0x103980);
+ for(let s of [-1,1]){
+ box(x+s*.25,y+.115,z,.028,.223,.4,0x1254ae);
+ box(x,y+.115,z+s*.19,.52,.223,.023,0x185fbd);
+ box(x+s*.257,y+.217,z,.04,.031,.421,0x419df4);
+ box(x,y+.217,z+s*.196,.554,.031,.03,0x419df4);
+ box(x,y+.13,z+s*.204,.17,.071,.009,full?0xbaf3fa:0x103477);
+ for(let a of [-1,1])box(x+a*.183,y+.11,z+s*.205,.025,.184,.015,0x2986d8)}
+ if(full&&!closed)pack(x,y+.057,z);
+ if(closed)lid(x,y+.234,z)
+}
+function limb(a,b,r,color){
+ const v=b.map((n,i)=>n-a[i]),len=Math.hypot(...v)||1,u=v.map(n=>n/len),m=Math.hypot(u[0],u[2])||1;
+ const p=[u[2]/m,0,-u[0]/m],q=[u[1]*p[2],m,-u[1]*p[0]];
+ function point(t,h){let c=Math.cos(t)*r,s=Math.sin(t)*r;return a.map((n,i)=>n+v[i]*h+p[i]*c+q[i]*s)}
+ for(let k=0;k<8;k++){let t=k*Math.PI/4,b=t+Math.PI/4,f=[point(t,0),point(b,0),point(b,1),point(t,1)];for(let i of order)vertex(...f[i],color,.81+.18*Math.cos(t))}
+}
+function person(x,z,hand){
+ const dir=z<0?1:-1;
+ round(x,.017,z,.28,.008,.19,0x0a2443);
+ for(let s of [-1,1]){
+ let px=x+s*.1;
+ box(px,.076,z+dir*.042,.144,.117,.261,0x081b35);
+ box(px,.388,z,.147,.53,.18,0x163562);
+ let a=[x+s*.185,1.07,z],b=[x+s*.238,.86,z+dir*.135],c=[x+s*.2,.89,z+dir*.32];
+ if(hand){c=[hand[0]+s*.153,hand[1],hand[2]];b=[(a[0]+c[0])/2+s*.055,(a[1]+c[1])/2-.13,(a[2]+c[2])/2]}
+ limb(a,b,.071,0x1b3860);limb(b,c,.059,0x224573);round(c[0],c[1]-.046,c[2],.068,.1,.066,0xd6e8f2)}
+ round(x,.643,z,.202,.492,.146,0xd2e63c);
+ round(x,.785,z,.208,.066,.15,0xebf9ff);
+ round(x,1.135,z,.085,.08,.084,0xbb805f);
+ round(x,1.21,z,.133,.208,.128,0xc88c63);
+ round(x,1.364,z,.143,.099,.141,0x202439);
+ round(x,1.259,z-dir*.098,.111,.122,.076,0x202439)
+}
+const cycle=30000;
 function scene(){
  j=0;
- box(0,-.107,0,7.05,.21,4.08,0x173e72);
- box(0,-.205,0,6.93,.052,3.97,0x4bcaf9);
- for(let i=-6;i<=6;i++)box(i*.5,.001,0,.008,.002,4,0x2a5b91);
- for(let i=-3;i<=3;i++)box(0,.001,i*.5,7,.002,.008,0x2a5b91);
+ box(0,-.107,0,7.5,.21,3.8,0x173e72);
+ box(0,-.205,0,7.44,.052,3.73,0x4bcaf9);
+ for(let i=-7;i<=7;i++)box(i*.5,.001,0,.008,.002,3.78,0x2a5b91);
+ for(let s of [-1,1])box(0,.011,s*1.03,7.36,.008,.035,0xffb043);
+ for(let x of [-2.57,0,2.57])stand(x);
+ const count=qty?Math.min(12,Math.ceil(qty)):12;
+ const phase=Math.min(2,Math.floor(progress*3)),u=(progress*3-phase)*count,i=Math.min(count-1,Math.floor(u)),f=u-i;
+ const pos=k=>[(k%3-1)*.585,(Math.floor(k/3)-1.5)*.455];
+ const stock=k=>[2.57+(k%3-1)*.585,.58+(3-Math.floor(k/3))*.242,-.5];
+ box(-2.57,.61,0,1.65,.065,1.67,0xaf743e);
  for(let s of [-1,1]){
- pallet(s*2.045);
- box(0,.011,s*.953,6.46,.008,.037,0xffc74a);
- box(s*3.205,.011,0,.038,.008,1.91,0xffc74a);
- for(let z of [-.39,.39]){box(s*.805,.388,z,.094,.747,.094,0x6c93af);box(s*.805,.049,z,.2,.08,.19,0x15263b)}
- box(0,.759,s*.432,2.06,.15,.088,0x84b5da);
- box(0,.77,s*.48,1.99,.032,.012,0xffb929)}
- for(let i=-7;i<=7;i++)box(i*.134,.807,0,.113,.081,.805,i%2?0xafc8dc:0xdaecf9);
- const count=Math.min(30,Math.ceil(qty)),u=progress===1?count:progress*(qty>30?30:qty);
- for(let i=0;i<count;i++){
- const q=qty<=30?Math.min(1,qty-i):1,part=q<1,done=u>=i+q,travel=u>i&&!done;
- const index=done?i:count-i-1;
- if(travel)bin((u-i)/q*1.4-.7,.85,0,false,part);
- else bin((done?2.045:-2.045)+(index%3-1)*.627,.26+Math.floor(index/6)*.35,(Math.floor(index/3)%2-.5)*.755,done,part)
+ box(-2.57+s*.8,.92,0,.055,.65,1.66,0xd5a064);
+ box(-2.57,.92,s*.806,1.64,.65,.05,0xe0ac71)}
+ box(-2.57,.796,0,1.53,.32,1.53,0x8096aa);
+ for(let k=0;k<12;k++){
+ let [x,z]=pos(k);
+ if(k>=count||phase===0||phase===1&&k>i)pack(-2.57+x,.956,z*.82);
+ if(k>=count||phase===0&&k>i)crate(...stock(k),false,false);
+ if(k>=count||phase<2||k>i)lid(2.29,.58+(11-k)*.048,.49);
+ if(k<count&&(phase>0||k<i))crate(x,.58,z,phase===2||phase===1&&k<i,phase===2&&k<i)
  }
- const spots=[[0,1.43],[0,-1.43],[-1.34,1.43],[1.34,-1.43],[1.34,1.43],[-1.34,-1.43]];
- for(let i=0;i<Math.min(crew,6);i++)worker(...spots[i])
+ const [x,z]=pos(i),source=[stock(i),[-2.57+x,.956,z*.82],[2.29,.58+(11-i)*.048,.49]][phase];
+ const t=f*f*(3-2*f),mix=(a,b)=>a+(b-a)*t;
+ const X=mix(source[0],x),Y=mix(source[1],[.58,.637,.814][phase])+Math.sin(Math.PI*f)*.69,Z=mix(source[2],z);
+ if(progress<1){if(!phase)crate(X,Y,Z,false,false);else if(phase===1)pack(X,Y,Z);else lid(X,Y,Z)}
+ else lid(x,.814,z);
+ const side=-1;
+ const anchor=phase===1?-1.31:1.31;
+ const from=i?anchor:phase===1?1.31:phase===2?-1.31:anchor;
+ const wx=from+(anchor-from)*Math.min(1,f*3)+(x-anchor)*Math.sin(Math.PI*f)**2,wz=side*1.21;
+ person(wx,wz,[wx+Math.max(-.34,Math.min(.34,X-wx)),Math.min(1.31,Y+.14),wz-side*.39]);
+ for(let k=1;k<Math.min(crew,6);k++)person([-2.58,2.58,-2.58,2.58,0][k-1],(k<3?-side:k<5?side:-side)*1.34)
 }
 function draw(){
  if(!active||!gl||gl.isContextLost())return;
@@ -316,29 +351,30 @@ function draw(){
  const a=Math.cos(angle),b=Math.sin(angle),c=Math.cos(tilt),d=Math.sin(tilt);
  let mx=0,my=0;
  for(let i=0;i<j;i+=6){const x=data[i],y=data[i+1]-.84,z=data[i+2];mx=Math.max(mx,Math.abs(x*a-z*b));my=Math.max(my,Math.abs(y*c-(x*b+z*a)*d))}
- const k=.956*Math.min(w/mx,h/my);
+ const k=.956*Math.min(w/mx,h/Math.max(my,2.45));
  gl.uniform4f(loc[0],a,b,c,d);gl.uniform2f(loc[1],k/w,k/h);
  gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,j),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,j/6)
 }
 function report(){
- const moved=progress>=1?qty:Math.floor(qty*progress);
- $('Origin').textContent='A transferir · '+fmt(qty-moved);
- $('Dest').textContent='Destino · '+fmt(moved);
- $('Elapsed').textContent=duration?Math.round(progress*100)+'%  •  '+clock(duration*progress):'Preencha os campos';
+ const count=qty?Math.min(12,Math.ceil(qty)):12;
+ const phase=Math.min(2,Math.floor(progress*3));
+ $('Origin').textContent=progress===1?'Camada pronta':['1 · Posicionar caixas','2 · Transferir peças','3 · Colocar tampas'][phase];
+ $('Dest').textContent= Math.min(count,1+Math.floor((progress*3-phase)*count))+' de '+count+' na camada';
+  $('Elapsed').textContent=duration?Math.round(progress*100)+'%  •  '+clock(duration*progress):'Preencha os campos';
  slide.value=String(Math.round(progress*1000));draw();
 }
 function pause(){run=false;cancelAnimationFrame(frame);play.textContent=progress>=1?'Repetir':progress?'Continuar':'Simular'}
 function tick(now){
  if(!run)return;
- progress=Math.max(0,Math.min(1,(now-start)/12000));report();
+ progress=Math.max(0,Math.min(1,(now-start)/cycle));report();
  if(progress===1)pause();else frame=requestAnimationFrame(tick)
 }
 function update(e){
  const v=e.detail;qty=v.q;crew=v.n;duration=v.duration;
  progress=0;pause();slide.disabled=play.disabled=!duration;
  $('Crew').textContent=fmt(qty)+(qty===1?' caixa':' caixas')+' • '+crew+(crew===1?' operador':' operadores');
- $('Note').textContent='Animação ilustrativa de 12 s. Arraste para girar.'+(qty>30||crew>6?' Amostra de até 30 caixas e 6 operadores. Cálculo integral.':qty%1?' Caixa parcial em amarelo.':'');
- report()
+ $('Note').textContent='Ciclo ilustrativo de 30 s para uma camada de até 12 caixas. O relógio indica o tempo proporcional do lote. Arraste para girar.'+(crew>6?' Até 6 operadores na imagem.':'');
+  report()
 }
 function fallback(){pause();$('View').hidden=true;$('View').style.display='none';$('View').parentElement.style.gridTemplateColumns='minmax(0,1fr)';$('View').previousElementSibling.insertAdjacentHTML('beforeend','<small>Visualização 3D indisponível neste dispositivo. O cálculo continua ativo.</small>')}
 try{init()}catch{fallback();return}
@@ -350,8 +386,8 @@ function rotate(dx,dy){angle+=dx;tilt=Math.max(.22,Math.min(1.12,tilt+dy));draw(
 canvas.onpointermove=e=>{if(last){rotate((e.clientX-last[0])*.012,(e.clientY-last[1])*.008);last=[e.clientX,e.clientY]}};
 canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{last=null};
 canvas.onkeydown=e=>{let a={ArrowLeft:[-.14,0],ArrowRight:[.14,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(a){e.preventDefault();rotate(...a)}};
-$('Home').onclick=()=>{angle=.39;tilt=.48;draw()};
-play.onclick=()=>{if(run){pause();return}if(progress>=1)progress=0;start=performance.now()-progress*12000;run=true;play.textContent='Pausar';frame=requestAnimationFrame(tick)};
+$('Home').onclick=()=>{angle=.18;tilt=.61;draw()};
+play.onclick=()=>{if(run){pause();return}if(progress>=1)progress=0;start=performance.now()-progress*cycle;run=true;play.textContent='Pausar';frame=requestAnimationFrame(tick)};
 slide.oninput=()=>{progress=Number(slide.value)/1000;pause();report()};
 if(window.ResizeObserver)new ResizeObserver(draw).observe(canvas);else window.addEventListener('resize',draw);
 if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{active=entry.isIntersecting;if(active)draw();else if(run)pause()}).observe(canvas);
